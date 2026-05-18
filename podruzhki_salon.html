@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Подружки — Салон красоты | Ош</title>
+<meta name="description" content="Салон красоты Подружки в Оше. Маникюр, педикюр, макияж, наращивание ресниц, стрижки, окрашивание. Запись онлайн.">
+<meta property="og:title" content="Подружки — Салон красоты | Ош">
+<meta property="og:description" content="Premium салон красоты в Оше. Запись по WhatsApp: +996 552 200 004">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0eb;
+    --beige: #e8ddd3;
+    --warm-white: #faf8f5;
+    --gold: #c9a96e;
+    --gold-light: #e8d5b0;
+    --dark: #1a1614;
+    --mid: #5a4e47;
+    --light-text: #9a8c85;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--warm-white);
+    color: var(--dark);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 24px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(250,248,245,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,169,110,0.15);
+    transition: padding 0.3s;
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 600; letter-spacing: 3px;
+    color: var(--dark); text-decoration: none;
+    text-transform: uppercase;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--mid);
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 400;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--dark); color: var(--cream) !important;
+    padding: 10px 24px; border-radius: 0;
+    font-size: 11px !important; letter-spacing: 2px;
+    transition: background 0.3s !important;
+  }
+  .nav-cta:hover { background: var(--gold) !important; color: var(--dark) !important; }
+
+  .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .burger span { width: 24px; height: 1px; background: var(--dark); transition: 0.3s; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 64px;
+    position: relative;
+  }
+  .hero-eyebrow {
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 24px; font-weight: 400;
+    opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 6vw, 88px);
+    line-height: 1.05; font-weight: 300;
+    color: var(--dark);
+    opacity: 0; animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-subtitle {
+    margin-top: 28px; font-size: 15px; line-height: 1.8;
+    color: var(--mid); max-width: 380px; font-weight: 300;
+    opacity: 0; animation: fadeUp 0.8s 0.6s forwards;
+  }
+  .hero-actions {
+    margin-top: 44px; display: flex; gap: 20px; align-items: center;
+    opacity: 0; animation: fadeUp 0.8s 0.8s forwards;
+  }
+  .btn-primary {
+    background: var(--dark); color: var(--cream);
+    padding: 16px 40px; text-decoration: none;
+    font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+    font-family: 'Jost', sans-serif; font-weight: 400;
+    transition: all 0.3s; border: 1px solid var(--dark);
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold); border-color: var(--gold); color: var(--dark); }
+  .btn-ghost {
+    color: var(--mid); text-decoration: none;
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 400; border-bottom: 1px solid var(--gold);
+    padding-bottom: 3px; transition: color 0.3s;
+  }
+  .btn-ghost:hover { color: var(--gold); }
+
+  .hero-stats {
+    margin-top: 64px; display: flex; gap: 48px;
+    opacity: 0; animation: fadeUp 0.8s 1s forwards;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; font-weight: 300; color: var(--dark);
+    display: block;
+  }
+  .stat-label { font-size: 11px; letter-spacing: 2px; color: var(--light-text); text-transform: uppercase; }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+    background: var(--beige);
+    opacity: 0; animation: fadeIn 1.2s 0.3s forwards;
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background: 
+      linear-gradient(135deg, var(--beige) 0%, var(--cream) 40%, var(--gold-light) 100%);
+  }
+  .hero-ornament {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 340px; height: 340px;
+    border: 1px solid rgba(201,169,110,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-ornament::before {
+    content: ''; position: absolute;
+    width: 280px; height: 280px;
+    border: 1px solid rgba(201,169,110,0.2);
+    border-radius: 50%;
+  }
+  .hero-center-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 120px; font-weight: 300; color: rgba(201,169,110,0.15);
+    user-select: none; text-align: center; line-height: 1;
+  }
+  .hero-tag {
+    position: absolute; bottom: 48px; right: 48px;
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--mid); writing-mode: vertical-rl;
+  }
+  .hero-insta {
+    position: absolute; top: 48px; right: 48px;
+    display: flex; align-items: center; gap: 8px;
+    text-decoration: none; color: var(--mid);
+    font-size: 11px; letter-spacing: 1px;
+  }
+  .hero-insta svg { width: 16px; height: 16px; }
+
+  /* MARQUEE */
+  .marquee-wrap {
+    background: var(--dark); overflow: hidden;
+    padding: 18px 0;
+  }
+  .marquee-track {
+    display: flex; gap: 0;
+    animation: marquee 25s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px; font-weight: 300; color: var(--gold-light);
+    padding: 0 32px; letter-spacing: 2px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .marquee-dot { width: 4px; height: 4px; background: var(--gold); border-radius: 50%; display: inline-block; }
+
+  /* SECTIONS */
+  section { padding: 100px 0; }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
+
+  .section-header { text-align: center; margin-bottom: 64px; }
+  .section-eyebrow {
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold); font-weight: 400; margin-bottom: 16px;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 56px); font-weight: 300;
+    line-height: 1.2;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .section-line {
+    width: 40px; height: 1px; background: var(--gold);
+    margin: 20px auto 0;
+  }
+
+  /* SERVICES */
+  #services { background: var(--warm-white); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .service-card {
+    background: var(--cream);
+    padding: 48px 40px;
+    transition: all 0.4s;
+    position: relative; overflow: hidden;
+    cursor: default;
+  }
+  .service-card::before {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 2px;
+    background: var(--gold);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .service-card:hover { background: var(--dark); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover .service-icon,
+  .service-card:hover .service-name,
+  .service-card:hover .service-range { color: var(--cream); }
+  .service-card:hover .service-from { color: var(--gold); }
+  .service-icon {
+    font-size: 28px; margin-bottom: 20px; display: block;
+    transition: color 0.4s;
+  }
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; font-weight: 400; margin-bottom: 8px;
+    transition: color 0.4s;
+  }
+  .service-from {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); font-weight: 400;
+  }
+  .service-range {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 300;
+    color: var(--mid); margin-top: 4px;
+    transition: color 0.4s;
+  }
+  .service-items {
+    margin-top: 20px; list-style: none;
+    font-size: 13px; color: var(--mid); line-height: 2;
+    transition: color 0.4s;
+  }
+  .service-card:hover .service-items { color: rgba(250,248,245,0.7); }
+  .service-items li { display: flex; justify-content: space-between; }
+  .service-items li span:last-child { color: var(--gold); font-weight: 400; }
+
+  /* PRICE TABLE */
+  #pricing { background: var(--cream); }
+  .price-tabs {
+    display: flex; gap: 0; margin-bottom: 48px;
+    border-bottom: 1px solid var(--beige);
+    overflow-x: auto;
+  }
+  .price-tab {
+    padding: 14px 32px;
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    cursor: pointer; border: none; background: none;
+    font-family: 'Jost', sans-serif; font-weight: 400;
+    color: var(--light-text); transition: all 0.3s;
+    border-bottom: 2px solid transparent; margin-bottom: -1px;
+    white-space: nowrap;
+  }
+  .price-tab.active, .price-tab:hover { color: var(--dark); border-bottom-color: var(--gold); }
+
+  .price-panel { display: none; }
+  .price-panel.active { display: block; animation: fadeIn 0.4s; }
+
+  .price-category { margin-bottom: 40px; }
+  .price-cat-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 400; margin-bottom: 20px;
+    color: var(--dark); padding-bottom: 12px;
+    border-bottom: 1px solid var(--beige);
+  }
+  .price-list { list-style: none; }
+  .price-item {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 12px 0; border-bottom: 1px solid rgba(232,221,211,0.5);
+    font-size: 15px;
+    transition: all 0.2s;
+  }
+  .price-item:hover { padding-left: 8px; }
+  .price-item-name { color: var(--mid); font-weight: 300; }
+  .price-item-cost {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 400; color: var(--dark);
+    white-space: nowrap;
+  }
+  .price-item-cost span { font-size: 13px; font-family: 'Jost', sans-serif; color: var(--gold); }
+
+  /* BOOKING */
+  #booking {
+    background: var(--dark);
+    color: var(--cream);
+  }
+  #booking .section-title { color: var(--cream); }
+  #booking .section-eyebrow { color: var(--gold); }
+
+  .booking-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .booking-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 400; margin-bottom: 16px;
+    color: var(--gold-light);
+  }
+  .booking-info p { font-size: 14px; line-height: 2; color: rgba(245,240,235,0.6); margin-bottom: 32px; }
+
+  .booking-contact {
+    display: flex; flex-direction: column; gap: 16px;
+    margin-top: 40px;
+  }
+  .contact-item {
+    display: flex; align-items: center; gap: 16px;
+    font-size: 14px; color: rgba(245,240,235,0.8);
+  }
+  .contact-icon {
+    width: 40px; height: 40px; border: 1px solid rgba(201,169,110,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+
+  .booking-form { display: flex; flex-direction: column; gap: 20px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-group label {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); font-weight: 400;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(245,240,235,0.05);
+    border: 1px solid rgba(245,240,235,0.1);
+    color: var(--cream); padding: 14px 18px;
+    font-family: 'Jost', sans-serif; font-size: 14px;
+    font-weight: 300; outline: none;
+    transition: border-color 0.3s;
+    -webkit-appearance: none;
+  }
+  .form-group select option { background: var(--dark); }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--gold); }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(245,240,235,0.3); }
+
+  .btn-submit {
+    background: var(--gold); color: var(--dark);
+    border: none; padding: 18px 48px;
+    font-family: 'Jost', sans-serif;
+    font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+    cursor: pointer; font-weight: 400;
+    transition: all 0.3s; margin-top: 8px;
+    align-self: flex-start;
+  }
+  .btn-submit:hover { background: var(--cream); }
+
+  .form-success {
+    display: none;
+    text-align: center; padding: 40px;
+    border: 1px solid var(--gold);
+  }
+  .form-success h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; color: var(--gold); margin-bottom: 12px;
+  }
+  .form-success p { color: rgba(245,240,235,0.6); font-size: 14px; }
+
+  /* MASTERS */
+  #masters { background: var(--warm-white); }
+  .masters-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px;
+  }
+  .master-card { text-align: center; }
+  .master-photo {
+    width: 100%; aspect-ratio: 3/4; overflow: hidden;
+    background: var(--beige); margin-bottom: 20px;
+    position: relative;
+  }
+  .master-photo-inner {
+    width: 100%; height: 100%;
+    background: linear-gradient(160deg, var(--beige) 0%, var(--cream) 60%, var(--gold-light) 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .master-initial {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px; font-weight: 300; color: var(--gold);
+  }
+  .master-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 400; color: var(--dark);
+    margin-bottom: 6px;
+  }
+  .master-role {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); font-weight: 400;
+  }
+  .master-spec {
+    font-size: 13px; color: var(--light-text); margin-top: 8px; line-height: 1.8;
+  }
+
+  /* REVIEWS */
+  #reviews { background: var(--cream); }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .review-card {
+    background: var(--warm-white); padding: 40px 36px;
+    border-top: 2px solid transparent;
+    transition: border-color 0.3s;
+    position: relative;
+  }
+  .review-card:hover { border-top-color: var(--gold); }
+  .review-stars { color: var(--gold); font-size: 14px; letter-spacing: 4px; margin-bottom: 20px; }
+  .review-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; font-weight: 300; line-height: 1.7;
+    color: var(--dark); margin-bottom: 28px;
+    font-style: italic;
+  }
+  .review-author { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--mid); }
+  .review-service { font-size: 12px; color: var(--gold); margin-top: 4px; }
+
+  /* WHY US */
+  #why { background: var(--warm-white); }
+  .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; text-align: center; }
+  .why-item { }
+  .why-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px; font-weight: 300; color: var(--gold);
+    line-height: 1; display: block; margin-bottom: 16px;
+    opacity: 0.3;
+  }
+  .why-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 400; margin-bottom: 10px;
+  }
+  .why-text { font-size: 13px; color: var(--light-text); line-height: 1.8; }
+
+  /* INSTAGRAM */
+  #instagram { background: var(--dark); padding: 80px 0; }
+  .instagram-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 40px;
+  }
+  .instagram-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px; font-weight: 300; color: var(--cream);
+  }
+  .instagram-link {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none; color: var(--gold);
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+  }
+  .instagram-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+  }
+  .insta-tile {
+    aspect-ratio: 1; overflow: hidden;
+    background: var(--beige);
+    cursor: pointer; position: relative;
+  }
+  .insta-tile-inner {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, var(--beige), var(--cream));
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.4s;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; color: var(--gold); font-style: italic;
+  }
+  .insta-tile:hover .insta-tile-inner { transform: scale(1.05); }
+  .insta-overlay {
+    position: absolute; inset: 0;
+    background: rgba(201,169,110,0.15);
+    opacity: 0; transition: opacity 0.3s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .insta-tile:hover .insta-overlay { opacity: 1; }
+  .insta-overlay span { font-size: 28px; }
+
+  /* MAP & CONTACTS */
+  #contacts { background: var(--cream); }
+  .contacts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .contacts-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; font-weight: 300; margin-bottom: 32px;
+    line-height: 1.3;
+  }
+  .contact-row {
+    display: flex; gap: 16px; margin-bottom: 24px; align-items: flex-start;
+  }
+  .contact-row-icon {
+    font-size: 18px; margin-top: 2px; flex-shrink: 0;
+  }
+  .contact-row-content label {
+    display: block; font-size: 11px; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 4px;
+  }
+  .contact-row-content p { font-size: 15px; color: var(--mid); line-height: 1.6; }
+  .contact-row-content a { color: var(--mid); text-decoration: none; }
+  .contact-row-content a:hover { color: var(--gold); }
+
+  .map-placeholder {
+    background: var(--beige); aspect-ratio: 4/3;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; color: var(--mid); flex-direction: column; gap: 12px;
+    border: 1px solid var(--gold-light); position: relative; overflow: hidden;
+  }
+  .map-placeholder::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, transparent 60%, rgba(201,169,110,0.1) 100%);
+  }
+  .map-open {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 20px; text-decoration: none;
+    color: var(--dark); font-size: 12px; letter-spacing: 2px;
+    text-transform: uppercase; border-bottom: 1px solid var(--gold);
+    padding-bottom: 3px;
+  }
+
+  /* WHATSAPP FLOAT */
+  .whatsapp-float {
+    position: fixed; bottom: 32px; right: 32px; z-index: 200;
+    width: 60px; height: 60px; border-radius: 50%;
+    background: #25D366; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 32px rgba(37,211,102,0.4);
+    text-decoration: none; transition: transform 0.3s, box-shadow 0.3s;
+    animation: pulse 2s infinite;
+  }
+  .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 12px 40px rgba(37,211,102,0.5); }
+  .whatsapp-float svg { width: 30px; height: 30px; fill: white; }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark); padding: 64px 0 32px;
+    color: rgba(245,240,235,0.5);
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    gap: 64px; margin-bottom: 48px;
+  }
+  .footer-brand p { font-size: 13px; line-height: 1.9; margin-top: 16px; max-width: 280px; }
+  .footer-brand .nav-logo { display: block; margin-bottom: 4px; font-size: 20px; color: var(--cream); }
+  .footer-col h4 {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 20px; font-weight: 400;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a {
+    text-decoration: none; color: rgba(245,240,235,0.5);
+    font-size: 13px; transition: color 0.3s;
+  }
+  .footer-col a:hover { color: var(--gold); }
+  .footer-bottom {
+    border-top: 1px solid rgba(245,240,235,0.1);
+    padding-top: 24px;
+    display: flex; justify-content: space-between;
+    font-size: 12px;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 8px 32px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 8px 48px rgba(37,211,102,0.6); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(32px);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* MOBILE */
+  @media (max-width: 1024px) {
+    .masters-grid { grid-template-columns: repeat(2, 1fr); }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+    .instagram-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .burger { display: flex; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 100px 24px 60px; }
+    .hero-right { height: 340px; }
+    .hero-stats { gap: 32px; }
+    section { padding: 72px 0; }
+    .container { padding: 0 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .booking-grid { grid-template-columns: 1fr; gap: 48px; }
+    .form-row { grid-template-columns: 1fr; }
+    .masters-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+    .instagram-grid { grid-template-columns: repeat(3, 1fr); }
+    .contacts-grid { grid-template-columns: 1fr; gap: 48px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+    .footer-bottom { flex-direction: column; gap: 12px; }
+    .price-tabs { gap: 0; }
+    .price-tab { padding: 12px 16px; font-size: 11px; }
+    .hero-actions { flex-direction: column; align-items: flex-start; }
+    .instagram-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 480px) {
+    .masters-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .instagram-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Mobile nav */
+  .mobile-menu {
+    display: none; position: fixed; inset: 0; z-index: 99;
+    background: var(--warm-white); padding: 100px 40px 60px;
+    flex-direction: column; justify-content: center; gap: 32px;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; font-weight: 300;
+    text-decoration: none; color: var(--dark);
+    border-bottom: 1px solid var(--beige); padding-bottom: 16px;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Подруж<span>ки</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#pricing">Прайс</a></li>
+    <li><a href="#masters">Мастера</a></li>
+    <li><a href="#reviews">Отзывы</a></li>
+    <li><a href="#contacts">Контакты</a></li>
+    <li><a href="#booking" class="nav-cta">Записаться</a></li>
+  </ul>
+  <div class="burger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" onclick="toggleMenu()">Услуги</a>
+  <a href="#pricing" onclick="toggleMenu()">Прайс</a>
+  <a href="#masters" onclick="toggleMenu()">Мастера</a>
+  <a href="#reviews" onclick="toggleMenu()">Отзывы</a>
+  <a href="#contacts" onclick="toggleMenu()">Контакты</a>
+  <a href="#booking" onclick="toggleMenu()" style="color:var(--gold)">Записаться →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Салон красоты · Ош, Кыргызстан</p>
+    <h1 class="hero-title">
+      Искусство<br>
+      <em>красоты</em><br>
+      для вас
+    </h1>
+    <p class="hero-subtitle">
+      Профессиональные мастера, современные техники и атмосфера настоящего отдыха — в самом сердце Оша.
+    </p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-primary">Записаться</a>
+      <a href="#pricing" class="btn-ghost">Смотреть прайс</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">9,7K</span>
+        <span class="stat-label">Подписчиков</span>
+      </div>
+      <div>
+        <span class="stat-num">803</span>
+        <span class="stat-label">Публикаций</span>
+      </div>
+      <div>
+        <span class="stat-num">10+</span>
+        <span class="stat-label">Услуг</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-ornament">
+      <div class="hero-center-text">✦</div>
+    </div>
+    <a href="https://instagram.com/salon_podruzhki_osh" target="_blank" class="hero-insta">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      @salon_podruzhki_osh
+    </a>
+    <div class="hero-tag">Ош · Кыргызстан</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Маникюр <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Педикюр <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Макияж <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Наращивание ресниц <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Стрижки <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Окрашивание <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Кератин <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Шугаринг <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Косметология <span class="marquee-dot"></span></span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item">Маникюр <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Педикюр <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Макияж <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Наращивание ресниц <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Стрижки <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Окрашивание <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Кератин <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Шугаринг <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Косметология <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- SERVICES OVERVIEW -->
+<section id="services">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Наши услуги</span>
+      <h2 class="section-title">Всё для вашей <em>красоты</em></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <span class="service-icon">💅</span>
+        <div class="service-name">Маникюр & Педикюр</div>
+        <div class="service-from">от</div>
+        <div class="service-range">400 – 1 500 сом</div>
+        <ul class="service-items">
+          <li><span>Маникюр без покрытия</span><span>400 с</span></li>
+          <li><span>Маникюр с покрытием</span><span>800 с</span></li>
+          <li><span>Наращивание ногтей</span><span>1 500 с</span></li>
+          <li><span>Педикюр с покрытием</span><span>1 500 с</span></li>
+        </ul>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">✨</span>
+        <div class="service-name">Макияж</div>
+        <div class="service-from">от</div>
+        <div class="service-range">800 – 3 000 сом</div>
+        <ul class="service-items">
+          <li><span>Дневной макияж</span><span>1 000 с</span></li>
+          <li><span>Вечерний</span><span>1 200 с</span></li>
+          <li><span>Свадебный</span><span>3 000 с</span></li>
+          <li><span>Коррекция бровей</span><span>200 с</span></li>
+        </ul>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">👁</span>
+        <div class="service-name">Наращивание ресниц</div>
+        <div class="service-from">от</div>
+        <div class="service-range">1 000 – 1 700 сом</div>
+        <ul class="service-items">
+          <li><span>Классический объём</span><span>1 000 с</span></li>
+          <li><span>2D объём</span><span>1 300 с</span></li>
+          <li><span>3D объём</span><span>1 500 с</span></li>
+          <li><span>Мега объём</span><span>1 700 с</span></li>
+        </ul>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">✂️</span>
+        <div class="service-name">Стрижки & Укладки</div>
+        <div class="service-from">от</div>
+        <div class="service-range">800 – 1 000 сом</div>
+        <ul class="service-items">
+          <li><span>Стрижка</span><span>800–900 с</span></li>
+          <li><span>Топ-мастер Айпери</span><span>900–1 000 с</span></li>
+          <li><span>Вечерняя укладка</span><span>600 с</span></li>
+          <li><span>Вечерние прически</span><span>700–900 с</span></li>
+        </ul>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🌈</span>
+        <div class="service-name">Окрашивание</div>
+        <div class="service-from">от</div>
+        <div class="service-range">800 – 15 000 сом</div>
+        <ul class="service-items">
+          <li><span>В один тон (длинные)</span><span>800–1 000 с</span></li>
+          <li><span>Блонд (короткие)</span><span>6 000–7 000 с</span></li>
+          <li><span>Блонд (средние)</span><span>8 000–10 000 с</span></li>
+          <li><span>Блонд (длинные)</span><span>12 000–15 000 с</span></li>
+        </ul>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🔑</span>
+        <div class="service-name">Кератин & Завивка</div>
+        <div class="service-from">от</div>
+        <div class="service-range">2 500 – 8 000 сом</div>
+        <ul class="service-items">
+          <li><span>Кератин (короткие)</span><span>3 000–3 500 с</span></li>
+          <li><span>Кератин (средние)</span><span>3 500–5 000 с</span></li>
+          <li><span>Кератин (длинные)</span><span>6 000–8 000 с</span></li>
+          <li><span>Хим. завивка</span><span>от 2 500 с</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE LIST -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Актуальный прайс</span>
+      <h2 class="section-title">Наши <em>цены</em></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="price-tabs">
+      <button class="price-tab active" onclick="switchTab('nails')">Ногти</button>
+      <button class="price-tab" onclick="switchTab('makeup')">Макияж & Брови</button>
+      <button class="price-tab" onclick="switchTab('lashes')">Ресницы</button>
+      <button class="price-tab" onclick="switchTab('hair')">Волосы</button>
+      <button class="price-tab" onclick="switchTab('color')">Окрашивание</button>
+      <button class="price-tab" onclick="switchTab('keratin')">Кератин</button>
+    </div>
+
+    <div class="price-panel active" id="tab-nails">
+      <div class="price-category">
+        <h3 class="price-cat-title">Маникюр</h3>
+        <ul class="price-list">
+          <li class="price-item"><span class="price-item-name">Маникюр без покрытия</span><span class="price-item-cost">400 <span>сом</span></span></li>
+          <li class="price-item"><span class="price-item-name">Маникюр с покрытием (шеллак)</span><span class="price-item-cost">800 <span>сом</span></span></li>
+          <li class="price-item"><span class="price-item-name">Наращивание ногтей</span><span class="price-item-cost">1 500 <span>сом</span></span></li>
+          <li class="price-item"><span class="price-item-name">Коррекция ногтей</span><span class="price-item-cost">1 000 <span>сом</span></span></li>
+          <li class="price-item"><span class="price-item-name">Ремонт ногтей</span><span class="price-item-cost">150 <span>сом</span></span></li>
+          <li class="price-item"><span class="price-item-name">Снятие покрытия</span><span class="price-item-cost">100–200 <span>сом</span></span></li>
+          <li class="price-item"><span class="price-item-name">Мужской маникюр</span><span class="price-item-cost">600 <span>сом</span></span></li>
+          <li class="price-item"><span class="price-item-name">Дизайн ногтей</span><span class="price-item-cost">150–200 <span>сом</span></span></li>
+        </ul>
+      </div>
+      <div class="price-category">
+        <h3 class="price-cat-title">Педикюр</h3>
+        <ul class="price-list">
+          <li class="price-item"><span class="price-item-name">Педикюр с покрытием</span><span class="price-item-cost">1 500 <span>сом</span></span></li>
+          <li class="price-item"><span class="price-item-name">Гигиенический педикюр</span><span class="price-item-cost">800 <span>сом</span></span></li>
+          <li class="price-item"><span class="price-item-name">Smart педикюр</span><span class="price-item-cost">1 000 <span>сом</span></span></li>
+          <li class="price-item"><span class="price-item-name">Мужской педикюр</span><span class="price-item-cost">1 500 <span>сом</span></span></li>
+          <li class="price-item"><span class="price-item-name">Снятие покрытия</span><span class="price-item-cost">200 <span>сом</span></span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="price-panel" id="tab-makeup">
+      <div class="price-category">
+        <h3 class="price-cat-title">Макияж</h3>
+        <ul class="price-list">
+          <li class="price-item"><span class="price-item-name">Дневной макияж</span><span class="price-item-cost">1 000 <span>сом</span></span></li>
+          <li class="price-item"><span class="price-item-name">Вечерний макияж</span><span class="price-item-cost">1 200 <span>сом</span></span></li>
+          <li class="price-item"><span class="price-item-name">Возрастной макияж</span><span class="price-item-cost">800 <span>сом</span></span></li>
+          <li class="price-item"><span class="price-item-name">Свадебный макияж</span><span class="price-item-cost">3 000 <span>сом</span></span></li>
+          <li class="price-item"><span class="price-item-name">Накладные ресницы</span><span class="price-item-cost">200 <span>сом</span></span></li>
+          <li class="price-item"><span class="price-item-name">Коррекция бровей</span><span class="price-item-cost">200 <span>сом</span></span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="price-panel" id="tab-lashes">
+      <div class="price-category">
+        <h3 class="price-cat-title">Наращивание ресниц</h3>
+        <ul class="price-list">
+          <li class="price-item"><span class="price-item-name">Классический объём</span><span class="price-item-cost">1 000 <span>сом</span></span></li>
+          <li class="price-item"><span class="price-item-name">Двойной объём 2D</span><span class="price-item-cost">1 300 <span>сом</span></span></li>
+          <li class="price-item"><span class="price-item-name">Тройной объём 3D</span><span class="price-item-cost">1 500 <span>сом</span></span></li>
+          <li class="price-item"><span class="price-item-name">Мега объём</span><span class="price-item-cost">1 700 <span>сом</span></span></li>
+          <li class="price-item"><span class="price-item-name">Снятие</span><span class="price-item-cost">200 <span>сом</span></span></li>
+          <li class="price-item"><span class="price-item-name">Ламинирование ресниц</span><span class="price-item-cost">1 000 <span>сом</span></span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="price-panel" id="tab-hair">
+      <div class="price-category">
+        <h3 class="price-cat-title">Стрижки & Укладки</h3>
+        <ul class="price-list">
+          <li class="price-item"><span class="price-item-name">Стрижка</span><span class="price-item-cost">800–900 <span>сом</span></span></li>
+          <li class="price-item"><span class="price-item-name">Стрижка у топ-мастера Айпери Ибраимовой</span><span class="price-item-cost">900–1 000 <span>сом</span></span></li>
+          <li class="price-item"><span class="price-item-name">Вечерняя укладка</span><span class="price-item-cost">600 <span>сом</span></span></li>
+          <li class="price-item"><span class="price-item-name">Экспресс локоны</span><span class="price-item-cost">700 <span>сом</span></span></li>
+          <li class="price-item"><span class="price-item-name">Вечерние локоны</span><span class="price-item-cost">900 <span>сом</span></span></li>
+          <li class="price-item"><span class="price-item-name">Собранные прически</span><span class="price-item-cost">800–1 000 <span>сом</span></span></li>
+          <li class="price-item"><span class="price-item-name">Наращивание волос</span><span class="price-item-cost">3 000 <span>сом</span></span></li>
+          <li class="price-item"><span class="price-item-name">Полировка волос</span><span class="price-item-cost">900 <span>сом</span></span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="price-panel" id="tab-color">
+      <div class="price-category">
+        <h3 class="price-cat-title">Окрашивание</h3>
+        <ul class="price-list">
+          <li class="price-item"><span class="price-item-name">Окрашивание в один тон (длинные)</span><span class="price-item-cost">800–1 000 <span>сом</span></span></li>
+        </ul>
+      </div>
+      <div class="price-category">
+        <h3 class="price-cat-title">Модное окрашивание (обесцвечивание + тонирование)</h3>
+        <ul class="price-list">
+          <li class="price-item"><span class="price-item-name">Короткие (10–30 см)</span><span class="price-item-cost">6 000–7 000 <span>сом</span></span></li>
+          <li class="price-item"><span class="price-item-name">Средние (30–50 см)</span><span class="price-item-cost">8 000–10 000 <span>сом</span></span></li>
+          <li class="price-item"><span class="price-item-name">Длинные (от 50 см)</span><span class="price-item-cost">12 000–15 000 <span>сом</span></span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="price-panel" id="tab-keratin">
+      <div class="price-category">
+        <h3 class="price-cat-title">Кератиновое выпрямление</h3>
+        <ul class="price-list">
+          <li class="price-item"><span class="price-item-name">Короткие волосы</span><span class="price-item-cost">3 000–3 500 <span>сом</span></span></li>
+          <li class="price-item"><span class="price-item-name">Средние волосы</span><span class="price-item-cost">3 500–5 000 <span>сом</span></span></li>
+          <li class="price-item"><span class="price-item-name">Длинные волосы</span><span class="price-item-cost">6 000–8 000 <span>сом</span></span></li>
+        </ul>
+      </div>
+      <div class="price-category">
+        <h3 class="price-cat-title">Химическая завивка</h3>
+        <ul class="price-list">
+          <li class="price-item"><span class="price-item-name">Короткие волосы</span><span class="price-item-cost">2 500 <span>сом</span></span></li>
+          <li class="price-item"><span class="price-item-name">Средние / длинные волосы</span><span class="price-item-cost">3 000–9 000 <span>сом</span></span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Онлайн запись</span>
+      <h2 class="section-title">Запишитесь<br><em>прямо сейчас</em></h2>
+      <div class="section-line" style="background:var(--gold)"></div>
+    </div>
+    <div class="booking-grid">
+      <div class="booking-info reveal">
+        <h3>Ваш визит начинается здесь</h3>
+        <p>Заполните форму — и мы свяжемся с вами в WhatsApp для подтверждения записи. Ваш комфорт и время — наш приоритет.</p>
+        <h3>Рабочее время</h3>
+        <p>Пн – Пт: 9:00 – 20:00<br>Сб – Вс: 9:00 – 19:00</p>
+        <div class="booking-contact">
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <span>ул. Курманжан Датка, 181, Ош</span>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📱</div>
+            <span>+996 552 200 004</span>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📸</div>
+            <span>@salon_podruzhki_osh</span>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <form class="booking-form" id="bookingForm" onsubmit="submitForm(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Ваше имя</label>
+              <input type="text" placeholder="Айгуль" required>
+            </div>
+            <div class="form-group">
+              <label>WhatsApp</label>
+              <input type="tel" placeholder="+996 XXX XXX XXX" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Услуга</label>
+            <select required>
+              <option value="">Выберите услугу</option>
+              <optgroup label="Маникюр & Педикюр">
+                <option>Маникюр без покрытия — 400 с</option>
+                <option>Маникюр с покрытием — 800 с</option>
+                <option>Наращивание ногтей — 1 500 с</option>
+                <option>Педикюр с покрытием — 1 500 с</option>
+                <option>Гигиенический педикюр — 800 с</option>
+              </optgroup>
+              <optgroup label="Макияж">
+                <option>Дневной макияж — 1 000 с</option>
+                <option>Вечерний макияж — 1 200 с</option>
+                <option>Свадебный макияж — 3 000 с</option>
+              </optgroup>
+              <optgroup label="Ресницы">
+                <option>Классический объём — 1 000 с</option>
+                <option>Двойной объём 2D — 1 300 с</option>
+                <option>Мега объём — 1 700 с</option>
+                <option>Ламинирование ресниц — 1 000 с</option>
+              </optgroup>
+              <optgroup label="Волосы">
+                <option>Стрижка — от 800 с</option>
+                <option>Кератин — от 3 000 с</option>
+                <option>Окрашивание — уточнить цену</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Дата</label>
+              <input type="date" required>
+            </div>
+            <div class="form-group">
+              <label>Время</label>
+              <select required>
+                <option value="">Выберите время</option>
+                <option>09:00</option><option>10:00</option><option>11:00</option>
+                <option>12:00</option><option>13:00</option><option>14:00</option>
+                <option>15:00</option><option>16:00</option><option>17:00</option>
+                <option>18:00</option><option>19:00</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Комментарий (необязательно)</label>
+            <textarea placeholder="Пожелания или вопросы..." rows="3" style="resize:vertical"></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Записаться</button>
+        </form>
+        <div class="form-success" id="formSuccess">
+          <h4>✦ Спасибо!</h4>
+          <p>Ваша заявка принята. Мы свяжемся с вами в WhatsApp для подтверждения записи.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MASTERS -->
+<section id="masters">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Наша команда</span>
+      <h2 class="section-title">Мастера <em>салона</em></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="masters-grid">
+      <div class="master-card reveal">
+        <div class="master-photo">
+          <div class="master-photo-inner">
+            <span class="master-initial">А</span>
+          </div>
+        </div>
+        <div class="master-name">Айпери Ибраимова</div>
+        <div class="master-role">Топ-мастер · Руководитель</div>
+        <div class="master-spec">Стрижки · Окрашивание · Кератин</div>
+      </div>
+      <div class="master-card reveal">
+        <div class="master-photo">
+          <div class="master-photo-inner">
+            <span class="master-initial">М</span>
+          </div>
+        </div>
+        <div class="master-name">Мастер маникюра</div>
+        <div class="master-role">Nail-мастер</div>
+        <div class="master-spec">Маникюр · Педикюр · Наращивание</div>
+      </div>
+      <div class="master-card reveal">
+        <div class="master-photo">
+          <div class="master-photo-inner">
+            <span class="master-initial">В</span>
+          </div>
+        </div>
+        <div class="master-name">Визажист</div>
+        <div class="master-role">Make-up Artist</div>
+        <div class="master-spec">Макияж · Брови · Праздничные образы</div>
+      </div>
+      <div class="master-card reveal">
+        <div class="master-photo">
+          <div class="master-photo-inner">
+            <span class="master-initial">Л</span>
+          </div>
+        </div>
+        <div class="master-name">Мастер ресниц</div>
+        <div class="master-role">Lash-мастер</div>
+        <div class="master-spec">Наращивание · Ламинирование ресниц</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Почему мы</span>
+      <h2 class="section-title">Наши <em>преимущества</em></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-item reveal">
+        <span class="why-num">✦</span>
+        <h4 class="why-title">Профессиональные мастера</h4>
+        <p class="why-text">Все мастера имеют профессиональную подготовку и постоянно повышают квалификацию</p>
+      </div>
+      <div class="why-item reveal">
+        <span class="why-num">✦</span>
+        <h4 class="why-title">Премиальные материалы</h4>
+        <p class="why-text">Используем только качественную профессиональную косметику и инструменты</p>
+      </div>
+      <div class="why-item reveal">
+        <span class="why-num">✦</span>
+        <h4 class="why-title">9 767+ подписчиков</h4>
+        <p class="why-text">Одни из самых популярных в Оше — реальные отзывы и работы в Instagram</p>
+      </div>
+      <div class="why-item reveal">
+        <span class="why-num">✦</span>
+        <h4 class="why-title">Удобное расположение</h4>
+        <p class="why-text">Центр Оша, ул. Курманжан Датка 181 — легко добраться из любого района</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Отзывы клиентов</span>
+      <h2 class="section-title">О нас <em>говорят</em></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">«Потрясающий результат! Делала маникюр с покрытием — мастер очень аккуратная, всё чисто и красиво. Обязательно вернусь!»</p>
+        <div class="review-author">Гульнара А.</div>
+        <div class="review-service">Маникюр с покрытием</div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">«Делала кератин у Айпери — волосы просто шёлк! Цена отличная для такого результата. Всем советую!»</p>
+        <div class="review-author">Мира К.</div>
+        <div class="review-service">Кератиновое выпрямление</div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">«Свадебный макияж был просто идеальным. Так и держался весь день. Огромное спасибо мастеру!»</p>
+        <div class="review-author">Камила Р.</div>
+        <div class="review-service">Свадебный макияж</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section id="instagram">
+  <div class="container">
+    <div class="instagram-header reveal">
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:300;color:var(--cream)">Наши <em style="font-style:italic;color:var(--gold)">работы</em></h2>
+      <a href="https://instagram.com/salon_podruzhki_osh" target="_blank" class="instagram-link">
+        Подписаться в Instagram →
+      </a>
+    </div>
+    <div class="instagram-grid reveal">
+      <div class="insta-tile"><div class="insta-tile-inner">💅</div><div class="insta-overlay"><span>💅</span></div></div>
+      <div class="insta-tile"><div class="insta-tile-inner">✨</div><div class="insta-overlay"><span>✨</span></div></div>
+      <div class="insta-tile"><div class="insta-tile-inner">👁</div><div class="insta-overlay"><span>👁</span></div></div>
+      <div class="insta-tile"><div class="insta-tile-inner">✂️</div><div class="insta-overlay"><span>✂️</span></div></div>
+      <div class="insta-tile"><div class="insta-tile-inner">🌸</div><div class="insta-overlay"><span>🌸</span></div></div>
+    </div>
+    <p style="text-align:center;margin-top:28px;font-size:13px;color:rgba(245,240,235,0.4);letter-spacing:1px">
+      Смотрите больше работ в нашем Instagram <a href="https://instagram.com/salon_podruzhki_osh" target="_blank" style="color:var(--gold);text-decoration:none">@salon_podruzhki_osh</a>
+    </p>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section id="contacts">
+  <div class="container">
+    <div class="contacts-grid">
+      <div class="contacts-info reveal">
+        <h3>Приходите,<br>будем рады<br><em style="font-style:italic;color:var(--gold)">вас видеть</em></h3>
+        <div class="contact-row">
+          <div class="contact-row-icon">📍</div>
+          <div class="contact-row-content">
+            <label>Адрес</label>
+            <p>ул. Курманжан Датка, 181<br>Ош, Кыргызстан</p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-row-icon">📱</div>
+          <div class="contact-row-content">
+            <label>WhatsApp</label>
+            <p><a href="https://wa.me/996552200004">+996 552 200 004</a></p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-row-icon">⏰</div>
+          <div class="contact-row-content">
+            <label>Время работы</label>
+            <p>Пн – Пт: 9:00 – 20:00<br>Сб – Вс: 9:00 – 19:00</p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-row-icon">📸</div>
+          <div class="contact-row-content">
+            <label>Instagram</label>
+            <p><a href="https://instagram.com/salon_podruzhki_osh" target="_blank">@salon_podruzhki_osh</a></p>
+          </div>
+        </div>
+        <a href="https://wa.me/996552200004" target="_blank" class="btn-primary" style="display:inline-block;margin-top:24px;text-decoration:none">
+          Написать в WhatsApp
+        </a>
+      </div>
+      <div class="reveal">
+        <div class="map-placeholder">
+          <span style="font-size:36px">📍</span>
+          <span>Курманжан Датка 181, Ош</span>
+          <a href="https://maps.google.com/?q=Курманжан+Датка+181+Ош+Кыргызстан" target="_blank" class="map-open">
+            Открыть на карте →
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo">Подруж<span>ки</span></a>
+        <p>Салон красоты в Оше. Парикмахерские услуги, ногтевой сервис, макияж, шугаринг, косметология и обучение.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Услуги</h4>
+        <ul>
+          <li><a href="#pricing">Маникюр & Педикюр</a></li>
+          <li><a href="#pricing">Макияж</a></li>
+          <li><a href="#pricing">Наращивание ресниц</a></li>
+          <li><a href="#pricing">Стрижки</a></li>
+          <li><a href="#pricing">Окрашивание</a></li>
+          <li><a href="#pricing">Кератин</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Контакты</h4>
+        <ul>
+          <li><a href="https://wa.me/996552200004">+996 552 200 004</a></li>
+          <li><a href="https://instagram.com/salon_podruzhki_osh" target="_blank">Instagram</a></li>
+          <li><a href="#booking">Онлайн запись</a></li>
+          <li><a href="#contacts">Как добраться</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Салон красоты «Подружки», Ош</span>
+      <span>Разработано с ❤️</span>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/996552200004" target="_blank" class="whatsapp-float" title="Написать в WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+// Price tabs
+function switchTab(tab) {
+  document.querySelectorAll('.price-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.price-panel').forEach(p => p.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('tab-' + tab).classList.add('active');
+}
+
+// Form
+function submitForm(e) {
+  e.preventDefault();
+  document.getElementById('bookingForm').style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+}
+
+// Mobile menu
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Set min date for booking
+const dateInput = document.querySelector('input[type="date"]');
+if (dateInput) {
+  const today = new Date().toISOString().split('T')[0];
+  dateInput.min = today;
+}
+</script>
+</body>
+</html>
